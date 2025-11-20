@@ -1,18 +1,14 @@
-import cowsay
+def suma_ata_n(n: int) -> int:
+    """Calcula a suma dos enteiros dende 1 ata n usando a fórmula n*(n+1)/2."""
+    if n < 0:
+        raise ValueError("O número debe ser positivo.")
+    return n * (n + 1) // 2  # // para resultado enteiro
 
-def e_primo(n):
-    if n <= 1:
-        return False
-    for i in range(2, int(n**0.5) + 1):
-        if n % i == 0:
-            return False
-    return True
 
-numero = int(input("Introduce un número: "))
-
-if e_primo(numero):
-    mensaxe = f"O número {numero} é primo"
-else:
-    mensaxe = f"O número {numero} non é primo"
-
-cowsay.cow(mensaxe)
+if __name__ == "__main__":
+    try:
+        n = int(input("Introduce un número enteiro positivo: "))
+        resultado = suma_ata_n(n)
+        print(f"A suma dos enteiros de 1 ata {n} é: {resultado}")
+    except ValueError as e:
+        print(f"Erro: {e}")
